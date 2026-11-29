@@ -1,0 +1,10 @@
+name = "pshash-formal"
+version = "0.1.0"
+defaultTargets = ["pshash-formal"]
+
+[[lean_lib]]
+name = "PshashFormal"
+
+[[lean_exe]]
+name = "pshash-formal"
+root = "Main"
