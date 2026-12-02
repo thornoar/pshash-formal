@@ -1,3 +1,5 @@
+import PshashFormal.Spread
+
 namespace PshashFormal.Basic
 
 structure Source (l : Nat) (α : Type) where
