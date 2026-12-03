@@ -11,8 +11,11 @@ abbrev dist (a b : Nat) : Nat := max (a - b) (b - a)
 abbrev spr_ge {A : Type} (f : Nat -> A) (n : Nat) : Prop
 := ∀ k1 k2 : Nat, k1 ≠ k2 -> f k1 = f k2 -> dist k1 k2 ≥ n
 
+abbrev spr_le {A : Type} (f : Nat -> A) (n : Nat) : Prop
+:= ∀ n' : Nat, n' > n -> ¬ spr_ge f n'
+
 abbrev spr_eq {A : Type} (f : Nat -> A) (n : Nat) : Prop
-:= spr_ge f n ∧ ∀ n' : Nat, n' > n -> ¬ spr_ge f n'
+:= spr_ge f n ∧ spr_le f n
 
 abbrev injective_on {A : Type} (n : Nat) (f : Nat -> A)
 := ∀ i j : Fin n, f ↑i = f ↑j -> i = j
@@ -26,9 +29,11 @@ abbrev bijective_on {A : Type} (n : Nat) (f : Nat -> A)
 abbrev periodic {A : Type} (f : Nat -> A) (n : Nat)
 := ∀ k : Nat, f (k + n) = f k
 
-theorem finite_has_spr {A : Type} [inst : Finite A] (f : Nat -> A) :
-  ∃ n : Nat, spr_eq f n
+theorem finite_cod_has_spr {A : Type} [inst : Finite A] (f : Nat -> A) :
+  (∃ n : Nat, spr_eq f n) ∧ (∀ n1 n2 : Nat, spr_eq f n1 ∧ spr_eq f n2 -> n1 = n2)
 := by
+  rcases inst with ⟨m, g, injh⟩
+  constructor
   
 
 theorem fin_dist_bound {n : Nat} :
