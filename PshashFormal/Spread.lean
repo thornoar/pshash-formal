@@ -1,10 +1,10 @@
+import PshashFormal.SetTheory
+
 namespace PshashFormal.Spread
 
 open Function
 open Nat
-
-class Finite (A : Type) where
-  finite : ∃ n : Nat, ∃ f : A -> Fin n, Injective f
+open SetTheory
 
 abbrev dist (a b : Nat) : Nat := max (a - b) (b - a)
 
@@ -34,7 +34,10 @@ theorem finite_cod_has_spr {A : Type} [inst : Finite A] (f : Nat -> A) :
 := by
   rcases inst with ⟨m, g, injh⟩
   constructor
-  
+  have le_m : spr_le f m := by
+    sorry
+  sorry
+  sorry
 
 theorem fin_dist_bound {n : Nat} :
   ∀ k1 k2 : Fin n, k1 ≠ k2 -> dist k1 k2 < n
